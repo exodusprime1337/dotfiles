@@ -2,5 +2,24 @@
 # Font family
 font-family = FiraCode Nerd Font Mono
 
-# Ghostty Theme
+# Theme and Appearance
 theme = ayu
+background-opacity = 0.65
+background-blur-radius = 20
+font-family = FiraCode Nerd Font Mono
+font-size = 14
+
+# Window Settings
+window-padding-x = 10
+window-padding-y = 10
+window-decoration = true
+#macos-titlebar-style = hidden
+window-padding-balance = true
+
+# Functional Settings
+cursor-style = block
+cursor-style-blink = true
+cursor-color = yellow
+cursor-invert-fg-bg = true
+copy-on-select = true
+mouse-hide-while-typing = true

@@ -1,5 +1,6 @@
 autoload -Uz compinit && compinit -u
 
+ZSH_DISABLE_COMPFIX=true
 
 if [[ "$TERM_PROGRAM" == "ghostty" ]]; then
     export TERM=xterm-256color
@@ -38,18 +39,18 @@ source <(fzf --zsh)
 export ENV_VARS_FILE="$HOME/.other_keys"
 [[ -f $ENV_VARS_FILE ]] && source $ENV_VARS_FILE
 
-# ZSH AutoSuggestions
-source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-
-if command -v ngrok &>/dev/null; then
-  eval "$(ngrok completion)"
-fi
-
-
 # Added by LM Studio CLI (lms)
 export PATH="$PATH:/Users/kennysambrook/.lmstudio/bin"
 # End of LM Studio CLI section
 
+# ZSH AutoSuggestions
+source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+
+export PATH="/Users/ksambrook/.local/bin:$PATH"
+# [Certiv Scout CA merge v2]
+[ -r "/Library/Application Support/ai.certiv.scout/ca-merge.sh" ] && . "/Library/Application Support/ai.certiv.scout/ca-merge.sh"
+# [/Certiv Scout CA merge v2]
 
 # Added by LM Studio CLI (lms)
 export PATH="$PATH:/Users/ksambrook/.lmstudio/bin"

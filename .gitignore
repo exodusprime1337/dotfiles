@@ -2,5 +2,8 @@
 .config/htop
 .config/raycast
 .config/wireshark
+.config/cagent
+.config/git
+.config/mole
 
 .DS_Store
