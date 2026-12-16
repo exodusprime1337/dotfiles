@@ -1,7 +1,5 @@
 autoload -Uz compinit && compinit -u
 
-ZSH_DISABLE_COMPFIX=true
-
 if [[ "$TERM_PROGRAM" == "ghostty" ]]; then
     export TERM=xterm-256color
 fi
@@ -39,13 +37,26 @@ source <(fzf --zsh)
 export ENV_VARS_FILE="$HOME/.other_keys"
 [[ -f $ENV_VARS_FILE ]] && source $ENV_VARS_FILE
 
-
 # ZSH AutoSuggestions
 source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
+if command -v ngrok &>/dev/null; then
+  eval "$(ngrok completion)"
+fi
 
-export PATH="/Users/ksambrook/.local/bin:$PATH"
-# [Certiv Scout CA merge v2]
-[ -r "/Library/Application Support/ai.certiv.scout/ca-merge.sh" ] && . "/Library/Application Support/ai.certiv.scout/ca-merge.sh"
-# [/Certiv Scout CA merge v2]
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/kennysambrook/.lmstudio/bin"
+# End of LM Studio CLI section
+
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/ksambrook/.lmstudio/bin"
+# End of LM Studio CLI section
+
+export PATH="$HOME/.local/bin:$PATH"
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+fpath=(/Users/kennysambrook/.docker/completions $fpath)
+autoload -Uz compinit
+(( ${+_comps[docker]} )) || compinit
+# End of Docker CLI completions
 
